@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d1117">
+<title>Düel Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{width:100%;height:100%;overflow:hidden;background:#0d1117;color:#fff;font-family:'Nunito',sans-serif}
+body{<!DOCTYPE html>
+<html lang="az"><!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0e1a">
+<title>Sosial Tədqiqat — Oyun Mərkəzi</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --surface: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --blue: #3b82f6;
+  --blue-glow: rgba(59,130,246,0.3);
+  --red: #f43f5e;
+  --red-glow: rgba(244,63,94,0.3);
+  --gold: #f59e0b;
+  --text: #f1f5f9;
+  --muted: rgba(241,245,249,0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  width: 100%; min-height: 100vh; min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ── BACKGROUND ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 10%, rgba(59,130,246,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(244,63,94,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 60% at 50% 50%, rgba(245,158,11,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Grid pattern */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+/* ── LAYOUT ── */
+.page {
+  position: relative; z-index: 1;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 40px);
+  gap: clamp(32px, 5vh, 56px);
+}
+
+/* ── HERO ── */
+.hero { text-align: center; }
+
+.badge {
+  display: inline-block;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 10px; font-weight: 400;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 100px;
+  padding: 6px 18px;
+  margin-bottom: 22px;
+  opacity: 0; animation: fadeUp 0.6s 0.1s ease forwards;
+}
+
+.title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(28px, 6vw, 68px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+  opacity: 0; animation: fadeUp 0.6s 0.2s ease forwards;
+}
+
+.title .line1 { display: block; color: var(--text); }
+.title .line2 {
+  display: block;
+  background: linear-gradient(90deg, var(--blue), var(--red));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: clamp(13px, 2vw, 16px);
+  color: var(--muted);
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  opacity: 0; animation: fadeUp 0.6s 0.3s ease forwards;
+}
+
+/* ── CARDS ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(14px, 2.5vw, 24px);
+  width: 100%; max-width: 720px;
+}
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 36px);
+  cursor: pointer;
+  text-decoration: none; color: inherit;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s, box-shadow 0.25s;
+  opacity: 0;
+  display: block;
+}
+
+.card:nth-child(1) { animation: fadeUp 0.6s 0.4s ease forwards; }
+.card:nth-child(2) { animation: fadeUp 0.6s 0.5s ease forwards; }
+
+.card::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: 20px;
+  opacity: 0; transition: opacity 0.3s;
+}
+.card.kross::before { background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.12), transparent 70%); }
+.card.duel::before  { background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(244,63,94,0.12), transparent 70%); }
+
+.card:hover { transform: translateY(-6px) scale(1.01); }
+.card.kross:hover { border-color: rgba(59,130,246,0.5); box-shadow: 0 20px 50px rgba(59,130,246,0.15); }
+.card.duel:hover  { border-color: rgba(244,63,94,0.5);  box-shadow: 0 20px 50px rgba(244,63,94,0.15); }
+.card:hover::before { opacity: 1; }
+.card:active { transform: scale(0.97); }
+
+/* Glow orb */
+.card-glow {
+  position: absolute;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  top: -30px; right: -20px;
+  filter: blur(40px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.kross .card-glow { background: var(--blue); }
+.duel  .card-glow { background: var(--red); }
+
+.card-icon {
+  font-size: clamp(36px, 6vw, 52px);
+  line-height: 1;
+  margin-bottom: 14px;
+  display: block;
+  position: relative; z-index: 1;
+}
+
+.card-tag {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 10px;
+  position: relative; z-index: 1;
+}
+.kross .card-tag { color: var(--blue); }
+.duel  .card-tag { color: var(--red); }
+
+.card-name {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(18px, 3.5vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  position: relative; z-index: 1;
+}
+
+.card-desc {
+  font-size: clamp(12px, 1.8vw, 14px);
+  color: var(--muted);
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 22px;
+  position: relative; z-index: 1;
+}
+
+.card-meta {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 22px;
+  position: relative; z-index: 1;
+}
+
+.meta-pill {
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 100px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--muted);
+}
+
+.card-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px; border-radius: 12px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(11px, 1.8vw, 13px); font-weight: 700;
+  letter-spacing: 0.5px;
+  position: relative; z-index: 1;
+  transition: opacity 0.2s;
+}
+.card:hover .card-btn { opacity: 0.85; }
+.kross .card-btn { background: linear-gradient(135deg, #1d4ed8, #3b82f6); color: #fff; }
+.duel  .card-btn { background: linear-gradient(135deg, #be123c, #f43f5e); color: #fff; }
+
+.btn-arrow {
+  font-size: 16px; transition: transform 0.2s;
+}
+.card:hover .btn-arrow { transform: translateX(4px); }
+
+/* Link input section */
+.link-section {
+  width: 100%; max-width: 720px;
+  opacity: 0; animation: fadeUp 0.6s 0.6s ease forwards;
+}
+
+.link-label {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.link-input-wrap {
+  display: flex; gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px 8px 8px 18px;
+  transition: border-color 0.2s;
+}
+
+.link-input-wrap:focus-within {
+  border-color: rgba(59,130,246,0.5);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
+}
+
+#link-input {
+  flex: 1; background: none; border: none; outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(13px, 2.2vw, 15px);
+  color: var(--text);
+  min-width: 0;
+}
+
+#link-input::placeholder { color: var(--muted); }
+
+#go-btn {
+  padding: 10px 22px; border-radius: 10px; border: none;
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+  color: #fff;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  transition: opacity 0.15s, transform 0.15s;
+}
+#go-btn:hover { opacity: 0.85; }
+#go-btn:active { transform: scale(0.96); }
+
+.link-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.link-error {
+  text-align: center;
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 8px;
+  min-height: 16px;
+  transition: opacity 0.2s;
+}
+
+/* ── FOOTER ── */
+.footer {
+  font-size: 11px;
+  color: rgba(255,255,255,0.18);
+  letter-spacing: 1.5px;
+  text-align: center;
+  opacity: 0; animation: fadeUp 0.6s 0.7s ease forwards;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── LOADING OVERLAY ── */
+#loading {
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 16px;
+  transition: opacity 0.4s;
+}
+#loading.gone { opacity: 0; pointer-events: none; }
+
+.loader-ring {
+  width: 42px; height: 42px;
+  border: 3px solid rgba(255,255,255,0.08);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-text {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px; letter-spacing: 3px;
+  color: var(--muted); text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Yüklənir...</div>
+</div>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="badge">Sosial Tədqiqat · 823</div>
+    <h1 class="title">
+      <span class="line1">Oyun</span>
+      <span class="line2">Mərkəzi</span>
+    </h1>
+    <p class="subtitle">Aşağıdan oyun seçin və ya link daxil edin</p>
+  </div>
+
+  <div class="cards">
+
+    <a class="card kross" href="krossvord_3.html">
+      <div class="card-glow"></div>
+      <span class="card-icon">🧩</span>
+      <div class="card-tag">Fərdi Oyun</div>
+      <div class="card-name">Krossvord</div>
+      <p class="card-desc">Sosial tədqiqat metodları, tədqiqat növləri və etikaya dair 15 sözü tapın.</p>
+      <div class="card-meta">
+        <span class="meta-pill">⏱ 20 dəq</span>
+        <span class="meta-pill">📝 15 söz</span>
+        <span class="meta-pill">👤 Fərdi</span>
+      </div>
+      <div class="card-btn">
+        <span>Oyunu Aç</span>
+        <span class="btn-arrow">→</span>
+      </div>
+    </a>
+
+    <a class="card duel" href="duel_quiz_3.html">
+      <div class="card-glow"></div>
+      <span class="card-icon">⚔️</span>
+      <div class="card-tag">2 Nəfərlik Düel</div>
+      <div class="card-name">Düel Quiz</div>
+      <p class="card-desc">İki oyunçu eyni ekranda qarşılaşır. Sualları cavablandırıb rəqibini məğlub et!</p>
+      <div class="card-meta">
+        <span class="meta-pill">⚡ Sürətli</span>
+        <span class="meta-pill">👥 2 nəfər</span>
+        <span class="meta-pill">🏆 Reytinq</span>
+      </div>
+      <div class="card-btn">
+        <span>Oyunu Aç</span>
+        <span class="btn-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="link-section">
+    <div class="link-label">Və ya link yazın</div>
+    <div class="link-input-wrap">
+      <input
+        id="link-input"
+        type="url"
+        inputmode="url"
+        placeholder="https://... və ya fayl adı (məs: krossvord_3.html)"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+      >
+      <button id="go-btn" onclick="goToLink()">Keç →</button>
+    </div>
+    <div class="link-hint">Fayl adı, tam URL və ya nisbi yol daxil edə bilərsiniz</div>
+    <div class="link-error" id="link-error"></div>
+  </div>
+
+  <div class="footer">SOSIAL TƏDQİQAT · 2025</div>
+
+</div>
+
+<script>
+// Hide loader when page ready
+window.addEventListener('load', () => {
+  const l = document.getElementById('loading');
+  l.classList.add('gone');
+  setTimeout(() => l.remove(), 500);
+});
+
+// Link navigation
+function goToLink() {
+  const raw = document.getElementById('link-input').value.trim();
+  const err = document.getElementById('link-error');
+  err.textContent = '';
+
+  if (!raw) {
+    err.textContent = '⚠ Link boşdur. Zəhmət olmasa bir URL daxil edin.';
+    return;
+  }
+
+  // If it looks like a full URL
+  if (raw.startsWith('http://') || raw.startsWith('https://')) {
+    window.location.href = raw;
+    return;
+  }
+
+  // If it's a filename (e.g. krossvord_3.html or just "krossvord")
+  let target = raw;
+  if (!target.includes('.')) target += '.html';
+  window.location.href = target;
+}
+
+// Enter key support
+document.getElementById('link-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') goToLink();
+});
+
+// Keyboard shortcut hints
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('touchstart', () => {}, {passive: true}); // Improves touch response on iOS
+});
+</script>
+</body>
+</html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f0f4f8">
+<title>Sosial Tədqiqat — Krossvord</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4f8;
+  --surface: #ffffff;
+  --surface2: #e8eef5;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --accent2: #f59e0b;
+  --accent2-light: #fef3c7;
+  --green: #16a34a;
+  --green-light: #dcfce7;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --border2: #e2e8f0;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow2: 0 4px 24px rgba(0,0,0,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 40% at 10% 0%, rgba(37,99,235,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 90% 90%, rgba(245,158,11,0.07) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+.container { max-width: 1300px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+
+/* ---- OVERLAYS ---- */
+.ov {
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,0.55);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200; padding: 16px;
+  backdrop-filter: blur(4px);
+}
+.ov.h { display: none; }
+.ov-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 36px 32px;
+  max-width: 500px; width: 100%;
+  box-shadow: var(--shadow2);
+  max-height: 90vh; overflow-y: auto;
+}
+.ov-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900;
+  color: var(--accent); margin-bottom: 6px;
+}
+.ov-card .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; line-height: 1.55; }
+
+/* ---- FORM ---- */
+.form-group { margin-bottom: 16px; text-align: left; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--muted); margin-bottom: 6px; letter-spacing: 0.5px;
+}
+.form-group input,
+.form-group select {
+  width: 100%; padding: 11px 14px;
+  border: 2px solid var(--border); border-radius: 10px;
+  font-family: 'IBM Plex Sans', sans-serif; font-size: 15px;
+  color: var(--text); background: var(--bg);
+  outline: none; transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus { border-color: var(--accent); }
+.form-error { color: var(--red); font-size: 12px; margin-top: 4px; display: none; }
+
+.pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+.pill {
+  background: var(--accent-light); border: 1px solid #bfdbfe;
+  border-radius: 20px; padding: 5px 12px;
+  font-size: 11px; color: var(--accent); font-weight: 600;
+}
+.info-box {
+  background: var(--surface2); border-radius: 10px;
+  padding: 14px 16px; text-align: left; margin-bottom: 20px;
+}
+.info-box div { font-size: 13px; margin-bottom: 7px; display: flex; align-items: center; gap: 8px; }
+.info-box div:last-child { margin-bottom: 0; }
+
+/* RESULT GRID */
+.rg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+.rs { background: var(--surface2); border-radius: 10px; padding: 14px; text-align: center; }
+.rs .v { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; color: var(--accent); }
+.rs .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+/* BUTTONS */
+.btn {
+  padding: 12px 22px; border-radius: 10px; border: none;
+  font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 13px;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.btn-p { background: var(--accent); color: #fff; }
+.btn-p:hover { background: #1d4ed8; transform: translateY(-1px); }
+.btn-s { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.btn-s:hover { background: var(--border2); }
+.btn-full { width: 100%; padding: 14px; font-size: 15px; }
+
+/* ---- HEADER ---- */
+.header { text-align: center; margin-bottom: 18px; }
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4vw, 40px); font-weight: 900;
+  color: var(--accent); margin-bottom: 4px;
+}
+.header p { color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.player-badge {
+  display: inline-block; margin-top: 6px;
+  background: var(--accent-light); border: 1px solid #bfdbfe;
+  border-radius: 20px; padding: 4px 14px;
+  font-size: 13px; font-weight: 600; color: var(--accent);
+}
+
+/* ---- STATUS BAR ---- */
+.status-bar {
+  display: flex; justify-content: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+}
+.status-pill {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 50px;
+  padding: 7px 18px; display: flex; align-items: center; gap: 8px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600;
+  box-shadow: var(--shadow);
+}
+#timer { color: var(--accent); }
+#timer.warning { color: var(--red); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ---- LAYOUT ---- */
+.game-layout { display: grid; grid-template-columns: 1fr 270px; gap: 18px; align-items: start; }
+@media (max-width: 860px) { .game-layout { grid-template-columns: 1fr; } }
+
+/* Mobile touch improvements */
+@media (max-width: 600px) {
+  .container { padding: 12px; }
+  .status-bar { gap: 6px; }
+  .status-pill { padding: 5px 10px; font-size: 12px; }
+  .answer-section { padding: 12px; }
+  .btn { padding: 11px 14px; font-size: 12px; }
+  .input-row { gap: 6px; }
+  .clues-panel { max-height: 300px; }
+  .header h1 { font-size: clamp(18px, 5vw, 28px); }
+  .ov-card { padding: 24px 18px; }
+  .form-group input, .form-group select { font-size: 16px; /* Prevents iOS zoom */ }
+}
+
+/* ---- CROSSWORD GRID ---- */
+.grid-scroll { overflow-x: auto; }
+#cw-grid {
+  display: inline-grid; gap: 2px;
+  background: var(--border2); border: 2px solid var(--border);
+  border-radius: 12px; padding: 6px;
+  box-shadow: var(--shadow);
+}
+.cell {
+  width: clamp(24px, 4.5vw, 36px); height: clamp(24px, 4.5vw, 36px);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; border-radius: 3px;
+  font-family: 'IBM Plex Mono', monospace; font-size: clamp(10px, 2vw, 15px); font-weight: 700;
+  text-transform: uppercase; user-select: none;
+}
+.cell.blk { background: #d1d9e0; border-radius: 2px; }
+.cell.wht {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); cursor: pointer; transition: background 0.1s;
+}
+.cell.wht:hover { background: var(--surface2); }
+.cell.wht.hl { background: #dbeafe; border-color: #93c5fd; }
+.cell.wht.cur { background: #fef3c7; border-color: var(--accent2); }
+.cell.wht.ok { background: var(--green-light); border-color: var(--green); color: var(--green); }
+.cell.wht.err { background: var(--red-light); border-color: var(--red); animation: shake 0.3s; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
+.cn { position: absolute; top: 1px; left: 2px; font-size: 7px; color: var(--muted); line-height: 1; font-family: 'IBM Plex Mono', monospace; }
+
+/* ---- ANSWER SECTION ---- */
+.answer-section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px; margin-top: 14px;
+  box-shadow: var(--shadow);
+}
+.aq-num {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+}
+.aq-text { font-size: 15px; font-weight: 500; line-height: 1.5; margin-bottom: 14px; color: var(--text); }
+.input-row { display: flex; gap: 8px; flex-wrap: wrap; }
+#ans-inp {
+  flex: 1; min-width: 120px;
+  background: var(--bg); border: 2px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+  color: var(--text); font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(15px, 4vw, 20px); font-weight: 700; letter-spacing: 3px;
+  outline: none; transition: border-color 0.2s;
+  -webkit-appearance: none; appearance: none;
+}
+#ans-inp:focus { border-color: var(--accent); }
+.feedback {
+  margin-top: 10px; min-height: 20px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600;
+}
+.feedback.ok { color: var(--green); }
+.feedback.err { color: var(--red); }
+.feedback.sk { color: var(--muted); }
+
+/* ---- CLUES PANEL ---- */
+.clues-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px;
+  max-height: 620px; overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+.clues-panel::-webkit-scrollbar { width: 3px; }
+.clues-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.cl-title {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 12px; border-bottom: 1px solid var(--border2); padding-bottom: 10px;
+}
+.ci {
+  display: flex; gap: 8px; padding: 7px 8px; border-radius: 8px;
+  cursor: pointer; margin-bottom: 3px; border: 1px solid transparent;
+  transition: all 0.12s;
+}
+.ci:hover { background: var(--surface2); }
+.ci.act { background: var(--accent-light); border-color: #93c5fd; }
+.ci.cor { border-left: 3px solid var(--green); opacity: 0.65; }
+.ci.skp { border-left: 3px solid var(--muted); opacity: 0.55; }
+.ci-n { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent); min-width: 20px; padding-top: 1px; }
+.ci-t { font-size: 12px; line-height: 1.45; color: var(--text); }
+.ci-l { font-size: 10px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+.nav-row { display: flex; gap: 6px; margin-top: 12px; border-top: 1px solid var(--border2); padding-top: 12px; }
+.nav-b {
+  flex: 1; padding: 7px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text);
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  cursor: pointer; transition: background 0.12s;
+}
+.nav-b:hover { background: var(--border2); }
+
+/* ---- ADMIN PANEL ---- */
+.admin-overlay {
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 300; padding: 16px;
+  backdrop-filter: blur(4px);
+}
+.admin-overlay.h { display: none; }
+.admin-card {
+  background: var(--surface); border-radius: 20px;
+  padding: 28px; max-width: 800px; width: 100%;
+  box-shadow: var(--shadow2); max-height: 90vh; overflow-y: auto;
+}
+.admin-card h2 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900; color: var(--accent); margin-bottom: 4px; }
+.admin-card .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+.group-section { margin-bottom: 20px; }
+.group-header {
+  background: var(--accent); color: #fff;
+  border-radius: 8px; padding: 8px 14px;
+  font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 13px;
+  margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+}
+.lb-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lb-table th {
+  text-align: left; padding: 7px 10px;
+  background: var(--surface2); color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.lb-table td {
+  padding: 8px 10px; border-bottom: 1px solid var(--border2);
+  color: var(--text);
+}
+.lb-table tr:last-child td { border-bottom: none; }
+.lb-table tr:hover td { background: var(--surface2); }
+.rank-1 { color: #b45309; font-weight: 700; }
+.rank-2 { color: #64748b; font-weight: 700; }
+.rank-3 { color: #92400e; font-weight: 700; }
+.score-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 12px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700;
+  background: var(--green-light); color: var(--green);
+}
+.empty-msg { color: var(--muted); font-size: 13px; padding: 12px 0; text-align: center; }
+.admin-btn-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.admin-pw-wrap { margin-bottom: 20px; }
+.admin-pw-wrap input {
+  width: 100%; padding: 10px 14px; border: 2px solid var(--border);
+  border-radius: 10px; font-size: 14px; outline: none; background: var(--bg);
+  transition: border-color 0.2s;
+}
+.admin-pw-wrap input:focus { border-color: var(--accent); }
+
+/* Admin link in corner */
+#admin-link {
+  position: fixed; bottom: 14px; right: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 12px;
+  font-size: 11px; color: var(--muted); cursor: pointer;
+  z-index: 100; font-family: 'IBM Plex Mono', monospace;
+  box-shadow: var(--shadow); transition: color 0.15s;
+}
+#admin-link:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ==================== REGISTRATION SCREEN ==================== -->
+<div class="ov" id="reg-screen">
+  <div class="ov-card">
+    <h2>Krossvord Oyunu</h2>
+    <p class="sub">Sosial tədqiqat metodları, tədqiqat növləri və tədqiqat etikasına dair <strong>15 söz</strong>ü tapmağa çalışın.</p>
+    <div class="pills">
+      <span class="pill">📊 Metodlar</span>
+      <span class="pill">🔬 Növlər</span>
+      <span class="pill">⚖️ Etika</span>
+    </div>
+
+    <div class="form-group">
+      <label>Ad *</label>
+      <input type="text" id="f-name" placeholder="Adınızı daxil edin">
+      <div class="form-error" id="e-name">Ad mütləqdir</div>
+    </div>
+    <div class="form-group">
+      <label>Soyad *</label>
+      <input type="text" id="f-surname" placeholder="Soyadınızı daxil edin">
+      <div class="form-error" id="e-surname">Soyad mütləqdir</div>
+    </div>
+    <div class="form-group">
+      <label>Qrup *</label>
+      <select id="f-group">
+        <option value="">— Qrup seçin —</option>
+        <option value="823">823</option>
+        <option value="823a">823a</option>
+        <option value="823b">823b</option>
+        <option value="823c">823c</option>
+        <option value="823d">823d</option>
+        <option value="823e">823e</option>
+      </select>
+      <div class="form-error" id="e-group">Qrup mütləqdir</div>
+    </div>
+
+    <div class="info-box">
+      <div>⏱️ <strong>20 dəqiqə vaxt</strong></div>
+      <div>↔️ <strong>Suallar arasında keçid mümkündür</strong></div>
+      <div>✅ <strong>Sonda nəticə qeydə alınır</strong></div>
+      <div>⌨️ <strong>Enter — yoxla &nbsp;|&nbsp; Tab — növbəti</strong></div>
+    </div>
+
+    <button class="btn btn-p btn-full" onclick="submitReg()">Oyunu Başlat →</button>
+  </div>
+</div>
+
+<!-- ==================== END SCREEN ==================== -->
+<div class="ov h" id="end-screen">
+  <div class="ov-card" style="text-align:center">
+    <h2 id="et">Oyun Bitdi!</h2>
+    <p class="sub" id="ep" style="margin-bottom:20px"></p>
+    <div class="rg">
+      <div class="rs"><div class="v" id="rc">0</div><div class="l">Düz cavab</div></div>
+      <div class="rs"><div class="v" id="rp">0%</div><div class="l">Faiz</div></div>
+      <div class="rs"><div class="v" id="rt">—</div><div class="l">İstifadə olunan vaxt</div></div>
+      <div class="rs"><div class="v" id="rk">0</div><div class="l">Keçilmiş sual</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Nəticəniz qeydə alındı ✓</p>
+    <button class="btn btn-p btn-full" onclick="location.reload()">Yenidən Oyna ↺</button>
+  </div>
+</div>
+
+<!-- ==================== ADMIN OVERLAY ==================== -->
+<div class="admin-overlay h" id="admin-ov">
+  <div class="admin-card">
+    <h2>Admin Paneli</h2>
+    <p class="sub">Qruplar üzrə nəticələr — cavab sayına görə sıralanmış</p>
+
+    <div id="admin-auth">
+      <div class="admin-pw-wrap">
+        <input type="password" id="admin-pw" placeholder="Admin şifrəsi daxil edin" onkeydown="if(event.key==='Enter')checkAdminPw()">
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-p" onclick="checkAdminPw()">Daxil ol</button>
+        <button class="btn btn-s" onclick="closeAdmin()">Bağla</button>
+      </div>
+      <div id="pw-err" style="color:var(--red);font-size:13px;margin-top:8px;display:none">Şifrə yanlışdır</div>
+    </div>
+
+    <div id="admin-content" style="display:none">
+      <div class="admin-btn-row">
+        <button class="btn btn-s" onclick="renderAdmin()">🔄 Yenilə</button>
+        <button class="btn btn-s" onclick="clearAllData()">🗑️ Bütün məlumatları sil</button>
+        <button class="btn btn-s" onclick="closeAdmin()">✕ Bağla</button>
+      </div>
+      <div id="admin-tables"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GAME ==================== -->
+<div class="container">
+  <div class="header">
+    <h1>Sosial Tədqiqat Krossvord</h1>
+    <p>Metodlar · Növlər · Etika</p>
+    <div class="player-badge" id="player-badge" style="display:none"></div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-pill">⏱️ <span id="timer">20:00</span></div>
+    <div class="status-pill">✅ <span id="score-display">0</span>/15</div>
+    <div class="status-pill">📋 Sual <span id="qnum">1</span>/15</div>
+  </div>
+
+  <div class="game-layout">
+    <div>
+      <div class="grid-scroll">
+        <div id="cw-grid"></div>
+      </div>
+      <div class="answer-section">
+        <div class="aq-num" id="aqn">Sual seçin</div>
+        <div class="aq-text" id="aqt">Soldan sözü seçin və ya krossvorddakı xanaya klikləyin</div>
+        <div class="input-row">
+          <input id="ans-inp" type="text" placeholder="Cavabı yazın..." autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn btn-p" onclick="checkAns()">Yoxla ✓</button>
+          <button class="btn btn-s" onclick="skipQ()">Keç →</button>
+        </div>
+        <div class="feedback" id="fb"></div>
+      </div>
+    </div>
+
+    <div class="clues-panel">
+      <div class="cl-title">Suallar Siyahısı</div>
+      <div id="cl"></div>
+      <div class="nav-row">
+        <button class="nav-b" onclick="prevQ()">← Əvvəlki</button>
+        <button class="nav-b" onclick="nextQ()">Növbəti →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="admin-link" onclick="openAdmin()">⚙️ Admin</div>
+
+<script>
+// ==========================================================
+// WORD DATA
+// ==========================================================
+// [id, word, clue, row, col, dir]
+// Answers use Azerbaijani characters exactly
+const W = [
+  [1,  "ETİKA",       "Tədqiqat fəaliyyətini tənzimləyən əxlaqi qaydalar toplusu",                    0,  0, "H"],
+  [2,  "KODEKSİ",     "Etik qaydaların yazılı ...... tədqiqatçı üçün rəhbər sənəddir",                0,  6, "V"],
+  [3,  "PLAGİAT",     "Başqa müəllifin əsərini öz adına çıxmaq — bu nədir?",                          2,  1, "H"],
+  [4,  "HİPOTEZ",     "Tədqiqatda yoxlanılacaq ön fərziyyə",                                          0, 13, "V"],
+  [5,  "KEYFİYYƏT",   "Derinliyinə anlama məqsədi ilə aparılan, rəqəmsəl olmayan tədqiqat növü",      4,  0, "H"],
+  [6,  "ANONİMLİK",   "İştirakçıların şəxsiyyətinin gizli saxlanması etik prinsipi",                  6,  0, "H"],
+  [7,  "SORĞU",       "Anket və ya intervyu vasitəsilə məlumat toplama üsulu",                        4, 10, "V"],
+  [8,  "KƏMİYYƏT",   "Rəqəmsal məlumatlar əsasında aparılan tədqiqat növü",                          8,  2, "H"],
+  [9,  "SİTAT",       "Mənbəyə istinad edərək müəllif sözlərini dırnaqda vermə üsulu",               2, 14, "V"],
+  [10, "MÜŞAHIDƏ",    "Hadisələrin birbaşa izlənilməsi yolu ilə məlumat toplama metodu",              10, 1, "H"],
+  [11, "RAZILIQ",     "İştirakçının tədqiqata könüllü qatılmasına dair icazə — etik məqam",           6, 12, "V"],
+  [12, "İNDUKTİV",   "Konkret faktlardan ümumi nəticəyə gəlmə məntiqi yanaşması",                   12,  0, "H"],
+  [13, "PARAFRAZ",    "Başqa müəllifin fikrini öz sözlərinlə yenidən ifadə etmə üsulu",              14,  5, "H"],
+  [14, "ZƏRƏR",       "Tədqiqat iştirakçısına verilə biləcək psixoloji, fiziki ya mənəvi ziyandır",  10, 10, "V"],
+  [15, "NƏZƏRİYYƏ", "Hadisələri izah etmək üçün qurulan sistematik anlayışlar çərçivəsi",          16,  1, "H"],
+];
+
+// Pre-compute answer map: both the exact form and a normalized form for comparison
+// Normalization: convert common Latin look-alikes to Azerbaijani chars, strip spaces, uppercase
+function normalize(raw) {
+  let s = raw.trim().toUpperCase();
+  // Map common keyboard substitutes → correct AZ chars
+  // People may type: I for İ, E for Ə, G for Ğ, O for Ö, U for Ü, S for Ş, C for Ç
+  // We normalize BOTH the input and the answer the same way so comparison works
+  s = s
+    .replace(/İ/g,'I2')  // protect real İ
+    .replace(/Ə/g,'A2')  // protect real Ə
+    .replace(/Ğ/g,'G2')  // protect real Ğ
+    .replace(/Ö/g,'O2')  // protect real Ö
+    .replace(/Ü/g,'U2')  // protect real Ü
+    .replace(/Ş/g,'S2')  // protect real Ş
+    .replace(/Ç/g,'C2')  // protect real Ç
+    .replace(/I2/g,'İ')
+    .replace(/A2/g,'Ə')
+    .replace(/G2/g,'Ğ')
+    .replace(/O2/g,'Ö')
+    .replace(/U2/g,'Ü')
+    .replace(/S2/g,'Ş')
+    .replace(/C2/g,'Ç');
+  return s;
+}
+
+// Simplified normalize: strip diacritics for loose matching
+function loose(s) {
+  return s.toUpperCase()
+    .replace(/İ/g,'I').replace(/Ə/g,'E').replace(/Ğ/g,'G')
+    .replace(/Ö/g,'O').replace(/Ü/g,'U').replace(/Ş/g,'S').replace(/Ç/g,'C')
+    .replace(/\s/g,'');
+}
+
+function answersMatch(input, answer) {
+  // Exact match after normalization
+  if (normalize(input) === normalize(answer)) return true;
+  // Loose match (fallback for keyboard limitations)
+  if (loose(input) === loose(answer)) return true;
+  return false;
+}
+
+// Build grid
+const ROWS = 19, COLS = 20;
+let grid = Array.from({length:ROWS},()=>Array(COLS).fill(null));
+let cellWords = {}; // "r,c" -> [{wi, letterIdx}]
+W.forEach((w,wi)=>{
+  const [id,word,clue,row,col,dir] = w;
+  for(let i=0;i<word.length;i++){
+    let r=dir==="V"?row+i:row, c=dir==="H"?col+i:col;
+    if(r<ROWS&&c<COLS){
+      grid[r][c]=word[i];
+      let k=`${r},${c}`;
+      if(!cellWords[k]) cellWords[k]=[];
+      cellWords[k].push({wi,letterIdx:i});
+    }
+  }
+});
+
+// State
+let curQ=0;
+let answers=Array(W.length).fill(null);
+let userAns=Array(W.length).fill('');
+let secondsLeft=1200;
+let timerInt=null;
+let startTs=null;
+let ended=false;
+let player={name:'',surname:'',group:''};
+
+// ==========================================================
+// REGISTRATION
+// ==========================================================
+function submitReg(){
+  const name=document.getElementById('f-name').value.trim();
+  const surname=document.getElementById('f-surname').value.trim();
+  const group=document.getElementById('f-group').value;
+  let ok=true;
+  if(!name){document.getElementById('e-name').style.display='block';ok=false;}
+  else document.getElementById('e-name').style.display='none';
+  if(!surname){document.getElementById('e-surname').style.display='block';ok=false;}
+  else document.getElementById('e-surname').style.display='none';
+  if(!group){document.getElementById('e-group').style.display='block';ok=false;}
+  else document.getElementById('e-group').style.display='none';
+  if(!ok) return;
+  player={name,surname,group};
+  document.getElementById('reg-screen').classList.add('h');
+  document.getElementById('player-badge').textContent=`${name} ${surname} · Qrup ${group}`;
+  document.getElementById('player-badge').style.display='inline-block';
+  renderAll();
+  startTimer();
+}
+
+// ==========================================================
+// RENDER GRID
+// ==========================================================
+function getCellSize() {
+  // Responsive cell: 33px on desktop, scales down on mobile
+  const vw = window.innerWidth;
+  if (vw <= 400) return 24;
+  if (vw <= 600) return 27;
+  if (vw <= 860) return 30;
+  return 33;
+}
+
+function renderGrid(){
+  const el=document.getElementById('cw-grid');
+  const cs = getCellSize();
+  el.style.gridTemplateColumns=`repeat(${COLS},${cs}px)`;
+  el.style.gridTemplateRows=`repeat(${ROWS},${cs}px)`;
+  el.innerHTML='';
+  const cw=W[curQ];
+  for(let r=0;r<ROWS;r++){
+    for(let c=0;c<COLS;c++){
+      const div=document.createElement('div');
+      div.className='cell';
+      if(grid[r][c]!==null){
+        div.classList.add('wht');
+        div.id=`c-${r}-${c}`;
+        const ws=W.findIndex(w=>w[3]===r&&w[4]===c);
+        if(ws>=0){
+          const sp=document.createElement('span');
+          sp.className='cn'; sp.textContent=W[ws][0];
+          div.appendChild(sp);
+        }
+        let shownLetter='', extraCls='';
+        W.forEach((w,wi)=>{
+          if(answers[wi]==='ok'&&inWord(r,c,wi)){
+            const li=w[5]==='H'?c-w[4]:r-w[3];
+            shownLetter=w[1][li]; extraCls='ok';
+          }
+        });
+        if(!shownLetter&&inWord(r,c,curQ)){
+          extraCls='hl';
+          const li=cw[5]==='H'?c-cw[4]:r-cw[3];
+          const ua=userAns[curQ]||'';
+          if(li<ua.length){shownLetter=ua[li];}
+          else if(li===ua.length){extraCls='cur hl';}
+        }
+        if(extraCls) div.classList.add(...extraCls.trim().split(' '));
+        div.appendChild(document.createTextNode(shownLetter));
+        div.addEventListener('click',()=>{
+          const k=`${r},${c}`;
+          if(cellWords[k]){
+            const wi=cellWords[k][0].wi;
+            if(answers[wi]!=='ok'){curQ=wi;renderAll();}
+          }
+        });
+      } else {
+        div.classList.add('blk');
+      }
+      el.appendChild(div);
+    }
+  }
+}
+
+function inWord(r,c,wi){
+  const w=W[wi];
+  if(w[5]==='H') return r===w[3]&&c>=w[4]&&c<w[4]+w[1].length;
+  return c===w[4]&&r>=w[3]&&r<w[3]+w[1].length;
+}
+
+// ==========================================================
+// RENDER CLUES
+// ==========================================================
+function renderClues(){
+  const el=document.getElementById('cl');
+  el.innerHTML='';
+  W.forEach((w,wi)=>{
+    const div=document.createElement('div');
+    div.className='ci'; div.id=`ci-${wi}`;
+    if(wi===curQ) div.classList.add('act');
+    if(answers[wi]==='ok') div.classList.add('cor');
+    if(answers[wi]==='sk') div.classList.add('skp');
+    div.innerHTML=`<span class="ci-n">${w[0]}.</span><div><div class="ci-t">${w[2]}</div><div class="ci-l">${w[5]==='H'?'→':'↓'} ${w[1].length} hərf</div></div>`;
+    div.addEventListener('click',()=>{if(answers[wi]!=='ok'){curQ=wi;renderAll();}});
+    el.appendChild(div);
+  });
+}
+
+function renderActive(){
+  const w=W[curQ];
+  document.getElementById('aqn').textContent=`Sual ${w[0]} ${w[5]==='H'?'(→ Üfüqi)':'(↓ Şaquli)'}`;
+  document.getElementById('aqt').textContent=w[2];
+  document.getElementById('qnum').textContent=curQ+1;
+  const inp=document.getElementById('ans-inp');
+  inp.value=userAns[curQ]||'';
+  inp.focus();
+  document.getElementById('fb').textContent='';
+  document.getElementById('fb').className='feedback';
+  const ci=document.getElementById(`ci-${curQ}`);
+  if(ci) ci.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+function renderAll(){renderGrid();renderClues();renderActive();}
+
+// ==========================================================
+// ANSWER CHECKING — fixed with robust matching
+// ==========================================================
+function checkAns(){
+  const w=W[curQ];
+  const rawVal=document.getElementById('ans-inp').value;
+  const fb=document.getElementById('fb');
+  if(!rawVal.trim()){fb.textContent='Cavab boş ola bilməz!';fb.className='feedback err';return;}
+  userAns[curQ]=rawVal.toUpperCase();
+
+  if(answersMatch(rawVal, w[1])){
+    answers[curQ]='ok';
+    fb.textContent='✓ Düzdür! Əla!'; fb.className='feedback ok';
+    document.getElementById('score-display').textContent=answers.filter(a=>a==='ok').length;
+    setTimeout(()=>{
+      if(answers.every(a=>a!==null)){endGame();return;}
+      const n=nextUnanswered(); if(n>=0)curQ=n;
+      renderAll();
+    },700);
+  } else {
+    fb.textContent=`✗ Yanlışdır. (Cavab: ${w[1].length} hərf) Yenidən cəhd edin.`;
+    fb.className='feedback err';
+    for(let i=0;i<w[1].length;i++){
+      const r=w[5]==='V'?w[3]+i:w[3], c=w[5]==='H'?w[4]+i:w[4];
+      const cell=document.getElementById(`c-${r}-${c}`);
+      if(cell){cell.classList.add('err');setTimeout(()=>cell.classList.remove('err'),400);}
+    }
+  }
+}
+
+function skipQ(){
+  answers[curQ]='sk';
+  const fb=document.getElementById('fb');
+  fb.textContent='→ Keçildi. Sonda qayıda bilərsiniz.'; fb.className='feedback sk';
+  const n=nextUnanswered();
+  if(n>=0){setTimeout(()=>{curQ=n;renderAll();},350);}
+  else if(answers.every(a=>a!==null)){setTimeout(endGame,350);}
+  renderClues();
+}
+
+function nextUnanswered(){
+  for(let i=1;i<=W.length;i++){
+    const idx=(curQ+i)%W.length;
+    if(answers[idx]===null||answers[idx]==='sk') return idx;
+  }
+  return -1;
+}
+function nextQ(){let n=(curQ+1)%W.length,t=0;while(answers[n]==='ok'&&t<W.length){n=(n+1)%W.length;t++;}curQ=n;renderAll();}
+function prevQ(){let n=(curQ-1+W.length)%W.length,t=0;while(answers[n]==='ok'&&t<W.length){n=(n-1+W.length)%W.length;t++;}curQ=n;renderAll();}
+
+// ==========================================================
+// TIMER
+// ==========================================================
+function startTimer(){
+  startTs=Date.now();
+  timerInt=setInterval(()=>{
+    secondsLeft--;
+    const m=Math.floor(secondsLeft/60),s=secondsLeft%60;
+    document.getElementById('timer').textContent=`${m}:${s.toString().padStart(2,'0')}`;
+    if(secondsLeft<=120) document.getElementById('timer').classList.add('warning');
+    if(secondsLeft<=0){clearInterval(timerInt);endGame();}
+  },1000);
+}
+
+// ==========================================================
+// END GAME + SAVE RESULT
+// ==========================================================
+function endGame(){
+  if(ended)return; ended=true;
+  clearInterval(timerInt);
+  const correct=answers.filter(a=>a==='ok').length;
+  const skipped=answers.filter(a=>a==='sk').length;
+  const used=1200-secondsLeft;
+  const m=Math.floor(used/60),s=used%60;
+  const pct=Math.round((correct/15)*100);
+
+  document.getElementById('rc').textContent=correct;
+  document.getElementById('rp').textContent=pct+'%';
+  document.getElementById('rt').textContent=`${m}:${s.toString().padStart(2,'0')}`;
+  document.getElementById('rk').textContent=skipped;
+
+  let title,sub;
+  if(pct===100){title='Mükəmməl! 🏆';sub='Bütün 15 sualı düz cavabladınız. Əla bilik!';}
+  else if(pct>=70){title='Əla Nəticə! 🎉';sub=`${correct}/15 düz cavab. Mövzunu yaxşı mənimsəmisiniz!`;}
+  else if(pct>=40){title='Orta Səviyyə 📚';sub=`${correct}/15 düz cavab. Materialları bir daha nəzərdən keçirin.`;}
+  else{title='Davam Edin! 💪';sub=`${correct}/15 düz cavab. Materialları yenidən oxuyub cəhd edin.`;}
+
+  document.getElementById('et').textContent=title;
+  document.getElementById('ep').textContent=sub;
+
+  // Save result to storage
+  saveResult({
+    name: player.name,
+    surname: player.surname,
+    group: player.group,
+    correct,
+    total: 15,
+    pct,
+    time: `${m}:${s.toString().padStart(2,'0')}`,
+    usedSec: used,
+    ts: Date.now()
+  });
+
+  document.getElementById('end-screen').classList.remove('h');
+}
+
+// ==========================================================
+// PERSISTENT STORAGE
+// ==========================================================
+const STORAGE_KEY = 'crossword_results';
+
+async function saveResult(result){
+  try{
+    let all=[];
+    try{
+      const r=await window.storage.get(STORAGE_KEY, true);
+      if(r) all=JSON.parse(r.value);
+    }catch(e){}
+    all.push(result);
+    await window.storage.set(STORAGE_KEY, JSON.stringify(all), true);
+  }catch(e){console.warn('Storage save failed',e);}
+}
+
+async function loadResults(){
+  try{
+    const r=await window.storage.get(STORAGE_KEY, true);
+    if(r) return JSON.parse(r.value);
+  }catch(e){}
+  return [];
+}
+
+async function clearAllData(){
+  if(!confirm('Bütün nəticələr silinsin?')) return;
+  try{ await window.storage.delete(STORAGE_KEY, true); }catch(e){}
+  renderAdmin();
+}
+
+// ==========================================================
+// ADMIN PANEL
+// ==========================================================
+const ADMIN_PW = 'admin823';
+let adminUnlocked = false;
+
+function openAdmin(){ document.getElementById('admin-ov').classList.remove('h'); }
+function closeAdmin(){ document.getElementById('admin-ov').classList.add('h'); }
+
+function checkAdminPw(){
+  const pw=document.getElementById('admin-pw').value;
+  if(pw===ADMIN_PW){
+    adminUnlocked=true;
+    document.getElementById('admin-auth').style.display='none';
+    document.getElementById('admin-content').style.display='block';
+    renderAdmin();
+  } else {
+    document.getElementById('pw-err').style.display='block';
+  }
+}
+
+async function renderAdmin(){
+  const results=await loadResults();
+  const groups=['823','823a','823b','823c','823d','823e'];
+  const container=document.getElementById('admin-tables');
+  container.innerHTML='';
+
+  // Group results
+  const byGroup={};
+  groups.forEach(g=>byGroup[g]=[]);
+  results.forEach(r=>{
+    if(byGroup[r.group]) byGroup[r.group].push(r);
+    else byGroup['823'].push(r); // fallback
+  });
+
+  let hasAny=false;
+  groups.forEach(g=>{
+    const list=byGroup[g].sort((a,b)=>b.correct-a.correct||a.usedSec-b.usedSec);
+    if(list.length===0) return;
+    hasAny=true;
+    const sec=document.createElement('div');
+    sec.className='group-section';
+    sec.innerHTML=`
+      <div class="group-header">
+        <span>Qrup ${g}</span>
+        <span>${list.length} iştirakçı</span>
+      </div>
+      <table class="lb-table">
+        <thead><tr>
+          <th>#</th><th>Ad Soyad</th><th>Düz cavab</th><th>Faiz</th><th>Vaxt</th><th>Tarix</th>
+        </tr></thead>
+        <tbody>${list.map((r,i)=>`
+          <tr>
+            <td class="${i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':''}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td>
+            <td>${r.name} ${r.surname}</td>
+            <td><span class="score-badge">${r.correct}/15</span></td>
+            <td>${r.pct}%</td>
+            <td>${r.time}</td>
+            <td>${new Date(r.ts).toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+    container.appendChild(sec);
+  });
+
+  if(!hasAny){
+    container.innerHTML='<div class="empty-msg">Hələ heç bir nəticə qeydə alınmayıb.</div>';
+  }
+}
+
+// ==========================================================
+// INPUT EVENTS
+// ==========================================================
+document.addEventListener('DOMContentLoaded',()=>{
+  const inp=document.getElementById('ans-inp');
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter') checkAns();
+    if(e.key==='Tab'){e.preventDefault();nextQ();}
+  });
+  inp.addEventListener('input',()=>{
+    userAns[curQ]=(inp.value||'').toUpperCase();
+    renderGrid();
+  });
+
+  // Registration fields: Enter key
+  ['f-name','f-surname'].forEach(id=>{
+    document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')submitReg();});
+  });
+  document.getElementById('f-group').addEventListener('keydown',e=>{if(e.key==='Enter')submitReg();});
+
+  // Re-render grid on resize (orientation change on mobile)
+  window.addEventListener('resize', ()=>{ if(!document.getElementById('reg-screen').classList.contains('h')) renderGrid(); });
+});
+</script>
+</body>
+</html>
+
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+  -webkit-text-size-adjust:100%;
+}
+
+:root{
+  --r:#f43f5e; --rh:#fb7185; --rd:#881337;
+  --b:#3b82f6; --bh:#60a5fa; --bd:#1e3a8a;
+  --g:#22c55e; --gold:#f59e0b; --red:#ef4444;
+  --card:rgba(255,255,255,.07); --brd:rgba(255,255,255,.13);
+}
+
+/* ── SCREENS ── */
+.scr{display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:clamp(10px,2vmin,24px) clamp(10px,2vmin,20px)}
+.scr.on{display:flex}
+
+/* ═══════════ SETUP ═══════════ */
+#s0{
+  justify-content:center;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(244,63,94,.14),transparent 60%),
+             radial-gradient(ellipse 80% 50% at 50% 100%,rgba(59,130,246,.12),transparent 60%),#0d1117;
+}
+.logo{font-family:'Bangers',cursive;font-size:clamp(36px,8vw,72px);letter-spacing:4px;text-align:center;line-height:1;margin-bottom:3px}
+.logo .r{color:var(--r)} .logo .b{color:var(--b)}
+.logo-sub{color:rgba(255,255,255,.35);font-size:clamp(10px,2vw,14px);font-weight:800;letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:clamp(14px,3vmin,28px)}
+.setup-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,20px);width:100%;max-width:min(840px,96vw)}
+@media(max-width:480px){.setup-cols{grid-template-columns:1fr;max-width:360px}}
+.pc{background:var(--card);border-radius:clamp(12px,2vw,20px);padding:clamp(12px,2.5vmin,22px);border:2px solid var(--brd)}
+.pc.c1{border-color:rgba(244,63,94,.45)} .pc.c2{border-color:rgba(59,130,246,.45)}
+.pc-title{font-family:'Bangers',cursive;font-size:clamp(16px,3vw,26px);letter-spacing:2px;text-align:center;margin-bottom:clamp(8px,1.5vmin,16px)}
+.pc-title.r{color:var(--r)} .pc-title.b{color:var(--bh)}
+.ni{width:100%;padding:clamp(9px,1.5vmin,14px) clamp(11px,2vmin,18px);background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.15);border-radius:10px;color:#fff;font-family:'Nunito',sans-serif;font-size:max(16px,clamp(13px,2.2vw,17px));font-weight:800;outline:none;margin-bottom:clamp(10px,1.8vmin,18px);transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.ni:focus{border-color:var(--gold)} .ni::placeholder{color:rgba(255,255,255,.3)}
+.cl{font-size:clamp(9px,1.5vw,12px);font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:clamp(6px,1.2vmin,12px)}
+/* Character grid — emoji based, mobile safe */
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(5px,.8vw,10px)}
+.co{border:2px solid rgba(255,255,255,.1);border-radius:clamp(8px,1.5vw,14px);padding:clamp(6px,1.2vmin,12px) 2px;cursor:pointer;text-align:center;background:rgba(255,255,255,.04);transition:all .18s;position:relative}
+.co:active{transform:scale(.93)}
+.co .ce{font-size:clamp(24px,5vw,40px);line-height:1;display:block;margin-bottom:2px}
+.co .ca{font-size:clamp(8px,1.2vw,11px);font-weight:800;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.5px}
+/* Character body drawn with CSS — no SVG needed */
+.char-body{width:clamp(32px,6vw,52px);height:clamp(42px,7.5vw,68px);position:relative;margin:0 auto 3px;border-radius:50% 50% 30% 30%;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.co.s1{border-color:var(--r);background:rgba(244,63,94,.12);box-shadow:0 0 0 3px rgba(244,63,94,.2)}
+.co.s2{border-color:var(--b);background:rgba(59,130,246,.12);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+.sf{margin-top:clamp(14px,2.5vmin,24px);text-align:center}
+.bg{font-family:'Bangers',cursive;font-size:clamp(20px,4vw,32px);letter-spacing:2px;padding:clamp(10px,2vmin,16px) clamp(32px,6vw,64px);border-radius:100px;border:none;background:linear-gradient(135deg,var(--r),var(--gold));color:#fff;cursor:pointer;box-shadow:0 6px 28px rgba(244,63,94,.4);transition:transform .15s,box-shadow .15s}
+.bg:active{transform:scale(.96)}
+.serr{color:var(--red);font-size:clamp(11px,1.8vw,14px);font-weight:800;margin-top:8px;min-height:18px;text-align:center}
+.hint{margin-top:10px;font-size:clamp(9px,1.4vw,12px);color:rgba(255,255,255,.25);font-weight:700;text-align:center}
+
+/* ═══════════ GAME ═══════════ */
+#s1{
+  padding:0;justify-content:flex-start;overflow:hidden;
+  background:linear-gradient(180deg,#080c14 0%,#0d1622 100%);
+}
+.gr{width:100%;height:100%;display:grid;grid-template-rows:auto 1fr;grid-template-columns:clamp(72px,17vw,200px) 1fr clamp(72px,17vw,200px)}
+
+/* TOP BAR */
+.tb{grid-column:1/-1;display:flex;align-items:center;gap:clamp(6px,1.2vw,16px);padding:clamp(6px,1.2vmin,12px) clamp(8px,1.5vw,18px);background:rgba(0,0,0,.4);border-bottom:1px solid var(--brd);flex-shrink:0}
+.tbn{font-family:'Bangers',cursive;font-size:clamp(12px,2.2vw,22px);letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:clamp(55px,12vw,140px)}
+.tbn.r{color:var(--r)} .tbn.b{color:var(--bh);text-align:right}
+.tbs{font-family:'Bangers',cursive;font-size:clamp(16px,3vw,28px)}
+.tbs.r{color:var(--r)} .tbs.b{color:var(--bh)}
+.rb{flex:1;height:clamp(10px,1.6vmin,18px);background:rgba(255,255,255,.08);border-radius:100px;position:relative;overflow:hidden}
+.rbr{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--rd),var(--r));border-radius:100px 0 0 100px;transition:width .7s cubic-bezier(.34,1.56,.64,1)}
+.rbb{position:absolute;right:0;top:0;height:100%;background:linear-gradient(270deg,var(--bd),var(--bh));border-radius:0 100px 100px 0;transition:width .7s cubic-bezier(.34,1.56,.64,1)}
+.rbm{position:absolute;left:50%;top:0;width:2px;height:100%;background:rgba(255,255,255,.3)}
+.tbq{font-family:'Bangers',cursive;font-size:clamp(10px,1.8vw,16px);color:rgba(255,255,255,.4);white-space:nowrap;min-width:clamp(36px,6vw,70px);text-align:center}
+
+/* TOUCH ZONES */
+.tz{grid-row:2;display:flex;flex-direction:column;gap:clamp(5px,.8vmin,10px);padding:clamp(6px,1.2vmin,12px) clamp(4px,.8vw,10px);overflow:hidden}
+.tz1{grid-column:1;border-right:1px solid var(--brd);background:rgba(244,63,94,.03)}
+.tz2{grid-column:3;border-left:1px solid var(--brd);background:rgba(59,130,246,.03)}
+.tzl{font-family:'Bangers',cursive;font-size:clamp(10px,1.8vw,16px);letter-spacing:2px;text-align:center;padding:clamp(3px,.5vmin,6px) 4px;border-radius:6px;margin-bottom:clamp(2px,.4vmin,5px);flex-shrink:0}
+.tz1 .tzl{color:var(--r);background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.25)}
+.tz2 .tzl{color:var(--bh);background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25)}
+/* Touch buttons */
+.tzb{flex:1;border:2px solid rgba(255,255,255,.1);border-radius:clamp(8px,1.4vw,14px);background:rgba(255,255,255,.05);color:rgba(255,255,255,.75);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:clamp(4px,.8vmin,8px) 3px;text-align:center;font-family:'Nunito',sans-serif;font-size:clamp(8px,1.2vw,13px);font-weight:700;line-height:1.3;overflow:hidden;transition:background .1s,border-color .1s,transform .1s;-webkit-user-select:none;user-select:none;min-height:0}
+.tzb:active,.tzb.tap{transform:scale(.93)}
+.tzb.p1on{background:rgba(244,63,94,.22);border-color:var(--r);color:#fff}
+.tzb.p2on{background:rgba(59,130,246,.22);border-color:var(--bh);color:#fff}
+.tzb.ok{background:rgba(34,197,94,.22);border-color:var(--g)!important;color:#86efac}
+.tzb.no{background:rgba(239,68,68,.18);border-color:var(--red)!important;color:#fca5a5}
+.tzb.off{pointer-events:none;opacity:.45}
+.tzk{font-family:'Bangers',cursive;font-size:clamp(13px,2.4vw,22px);letter-spacing:1px;opacity:.5}
+.tzt{font-size:clamp(7px,1.1vw,12px);font-weight:700;padding:0 1px;line-height:1.3;word-break:break-word}
+
+/* CENTER */
+.ca{grid-column:2;grid-row:2;display:flex;flex-direction:column;overflow:hidden}
+
+/* Arena */
+.arena{position:relative;flex-shrink:0;height:clamp(100px,20vmin,220px);overflow:hidden}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#091428 0%,#0f2744 60%,#1e4a26 60%,#122b12 100%)}
+.sky::before{content:'· · · · · · · ·';position:absolute;top:8%;left:0;right:0;text-align:center;font-size:7px;color:rgba(255,255,255,.25);letter-spacing:10px}
+.grass{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(#2a5518,#152d0a)}
+.grass::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#3d7a1a 0,#3d7a1a 8px,#2e5c12 8px,#2e5c12 16px)}
+/* Rope */
+.rope-w{position:absolute;top:42%;left:0;right:0;height:16px;transform:translateY(-50%)}
+.rope-w svg{width:100%;height:16px}
+/* Flag */
+.cflag{position:absolute;left:50%;bottom:40%;transform:translateX(-50%);z-index:8}
+.fp{width:3px;height:clamp(22px,4.5vmin,44px);background:#ffd700;margin:0 auto}
+.ff{width:clamp(10px,2vw,18px);height:clamp(6px,1.2vmin,12px);background:var(--gold);margin-left:3px;margin-top:2px}
+/* Characters in arena */
+.cw{position:absolute;bottom:38%;z-index:12;text-align:center;transition:left .7s cubic-bezier(.34,1.56,.64,1),right .7s cubic-bezier(.34,1.56,.64,1)}
+#cw1{left:8%} #cw2{right:8%}
+.ctag{font-family:'Bangers',cursive;font-size:clamp(8px,1.4vw,13px);letter-spacing:1px;margin-bottom:1px;white-space:nowrap;max-width:clamp(40px,8vw,80px);overflow:hidden;text-overflow:ellipsis}
+.ctag.r{color:var(--r)} .ctag.b{color:var(--bh)}
+.char-fig{font-size:clamp(28px,5.5vmin,54px);line-height:1;display:block;transition:transform .15s}
+.char-fig.pull1{animation:pull1 1s ease-in-out infinite;transform-origin:bottom center}
+.char-fig.pull2{animation:pull2 1s ease-in-out infinite;transform-origin:bottom center}
+@keyframes pull1{0%,100%{transform:rotate(0) skewX(0)}50%{transform:rotate(-6deg) skewX(-3deg)}}
+@keyframes pull2{0%,100%{transform:rotate(0) skewX(0)}50%{transform:rotate(6deg) skewX(3deg)}}
+.char-shadow{width:clamp(22px,4.5vmin,40px);height:clamp(4px,.8vmin,8px);background:rgba(0,0,0,.45);border-radius:50%;margin:0 auto}
+
+/* Q ZONE */
+.qz{flex:1;display:flex;flex-direction:column;padding:clamp(6px,1.2vmin,12px);gap:clamp(5px,1vmin,10px);overflow:hidden;min-height:0}
+.qcard{background:rgba(255,255,255,.06);border:1px solid var(--brd);border-radius:clamp(10px,1.8vw,18px);padding:clamp(10px,1.8vmin,18px);flex-shrink:0;backdrop-filter:blur(6px)}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(6px,1vmin,10px)}
+.qtag{font-size:clamp(9px,1.4vw,12px);font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);padding:2px 9px;border-radius:20px}
+.tw{display:flex;align-items:center;gap:6px}
+.tb2{width:clamp(50px,8vw,120px);height:clamp(6px,.9vmin,9px);background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}
+.tf{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--g),#84cc16);transition:width .08s linear}
+.tf.w{background:linear-gradient(90deg,var(--red),#f97316)}
+.tn{font-family:'Bangers',cursive;font-size:clamp(16px,3vw,28px);color:#fff;min-width:clamp(20px,3vw,36px);text-align:right}
+.qt{font-size:clamp(12px,2vw,18px);font-weight:800;color:#fff;line-height:1.45;text-align:center}
+
+/* Answer status row */
+.asr{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;padding:0 clamp(4px,.8vw,8px)}
+.ai{display:flex;align-items:center;gap:5px;font-size:clamp(9px,1.4vw,13px);font-weight:700}
+.ad{width:clamp(7px,1.2vmin,12px);height:clamp(7px,1.2vmin,12px);border-radius:50%;background:rgba(255,255,255,.15);transition:background .2s,transform .2s}
+.ad.l1{background:var(--r);transform:scale(1.2)}
+.ad.l2{background:var(--bh);transform:scale(1.2)}
+.kh{font-size:clamp(8px,1.2vw,11px);color:rgba(255,255,255,.25);font-weight:700;text-align:center}
+
+/* Center option cards (display only) */
+.copts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,.9vmin,9px);flex:1;min-height:0;overflow:hidden}
+.coc{border:1.5px solid rgba(255,255,255,.1);border-radius:clamp(8px,1.4vw,14px);padding:clamp(7px,1.3vmin,13px) clamp(8px,1.5vw,14px);background:rgba(255,255,255,.04);color:rgba(255,255,255,.75);font-size:clamp(9px,1.4vw,14px);font-weight:700;display:flex;align-items:center;gap:clamp(6px,1vw,11px);line-height:1.35;overflow:hidden;transition:background .2s,border-color .2s}
+.coc.ok{background:rgba(34,197,94,.18);border-color:var(--g);color:#86efac}
+.coc.no{background:rgba(239,68,68,.13);border-color:var(--red);color:#fca5a5}
+.col{font-family:'Bangers',cursive;font-size:clamp(15px,2.6vw,28px);letter-spacing:1px;min-width:clamp(18px,3vw,36px);text-align:center;opacity:.55;flex-shrink:0}
+
+/* ── EGG ── */
+#el{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.egg{position:absolute;font-size:clamp(32px,6vmin,64px);animation:ef 1.2s ease forwards}
+@keyframes ef{0%{transform:translateY(-80px) rotate(-20deg);opacity:1}70%{opacity:1}100%{transform:translateY(70px) rotate(20deg);opacity:0}}
+.espl{position:absolute;font-size:clamp(44px,8vmin,80px);animation:es .85s ease forwards}
+@keyframes es{0%{transform:scale(0);opacity:1}50%{transform:scale(1.5);opacity:1}100%{transform:scale(1.1);opacity:0}}
+#noans{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bangers',cursive;font-size:clamp(18px,4vw,44px);letter-spacing:3px;color:var(--gold);text-shadow:0 0 24px rgba(245,158,11,.6);text-align:center;z-index:998;pointer-events:none;animation:fl3 .45s ease 4}
+@keyframes fl3{0%,100%{opacity:1}50%{opacity:.15}}
+
+/* ═══════════ RESULT ═══════════ */
+#s2{background:radial-gradient(ellipse 100% 100% at 50% 50%,#1a1744 0%,#0d1117 100%);justify-content:center}
+#fwl{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fw{position:absolute;font-size:clamp(18px,3vw,32px);animation:fwy 2.5s ease-out infinite}
+@keyframes fwy{0%{transform:translateY(0) scale(0);opacity:1}100%{transform:translateY(-240px) scale(1.8);opacity:0}}
+.rc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:clamp(16px,3vw,28px);padding:clamp(20px,4vmin,48px) clamp(18px,4vw,52px);max-width:min(680px,94vw);width:100%;text-align:center;backdrop-filter:blur(18px);position:relative;z-index:10}
+.wc{font-size:clamp(40px,8vmin,88px);margin-bottom:6px}
+.wn{font-family:'Bangers',cursive;font-size:clamp(26px,6vw,60px);letter-spacing:3px;margin-bottom:5px}
+.wn.r{color:var(--r)} .wn.b{color:var(--bh)} .wn.t{color:var(--gold)}
+.ws{color:rgba(255,255,255,.45);font-size:clamp(12px,2vw,16px);font-weight:700;margin-bottom:clamp(16px,3vmin,28px)}
+.sr{display:flex;justify-content:center;align-items:center;gap:clamp(14px,3vw,36px);margin-bottom:clamp(16px,3vmin,28px)}
+.sb{text-align:center}
+.sn{font-family:'Bangers',cursive;font-size:clamp(38px,7vw,78px);letter-spacing:2px}
+.sn.r{color:var(--r)} .sn.b{color:var(--bh)}
+.sl{font-size:clamp(10px,1.5vw,13px);color:rgba(255,255,255,.4);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.svs{font-family:'Bangers',cursive;font-size:clamp(18px,3vw,32px);color:rgba(255,255,255,.2);letter-spacing:2px}
+.rbs2{display:flex;gap:clamp(8px,1.5vw,14px);justify-content:center;flex-wrap:wrap}
+.rb2{font-family:'Bangers',cursive;font-size:clamp(14px,2.4vw,22px);letter-spacing:2px;padding:clamp(9px,1.5vmin,14px) clamp(20px,4vw,42px);border-radius:100px;border:none;cursor:pointer;transition:transform .15s}
+.rb2:active{transform:scale(.95)}
+.rb2.m{background:linear-gradient(135deg,var(--r),var(--gold));color:#fff;box-shadow:0 5px 22px rgba(244,63,94,.4)}
+.rb2.s{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
+
+/* ═══════════ ADMIN ═══════════ */
+.aov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:500;padding:14px;backdrop-filter:blur(8px)}
+.aov.h{display:none}
+.ac{background:#111827;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:clamp(14px,2.5vw,28px);max-width:min(700px,96vw);width:100%;max-height:90vh;overflow-y:auto}
+.ac h2{font-family:'Bangers',cursive;font-size:clamp(18px,3vw,28px);letter-spacing:2px;color:var(--gold);margin-bottom:4px}
+.ac .sub{color:rgba(255,255,255,.4);font-size:12px;margin-bottom:16px}
+.apw input{width:100%;padding:9px 13px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:9px;color:#fff;font-size:14px;font-family:'Nunito',sans-serif;font-weight:700;outline:none;margin-bottom:9px}
+.apw input:focus{border-color:var(--gold)}
+.abtns{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+.ab{padding:7px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;cursor:pointer;transition:background .14s}
+.ab:hover{background:rgba(255,255,255,.14)}
+.dr{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.03);margin-bottom:5px;font-size:12px}
+.dn{font-weight:700;min-width:90px} .dn.r{color:var(--r)} .dn.b{color:var(--bh)}
+.ds{font-family:'Bangers',cursive;font-size:19px;letter-spacing:1px}
+.dvs{color:rgba(255,255,255,.25);font-weight:800;margin:0 2px}
+.dw{font-size:10px;font-weight:800;padding:2px 9px;border-radius:18px;margin-left:auto}
+.dw.r{background:rgba(244,63,94,.2);color:var(--r)} .dw.b{background:rgba(59,130,246,.2);color:var(--bh)} .dw.t{background:rgba(245,158,11,.15);color:var(--gold)}
+.ae{color:rgba(255,255,255,.3);text-align:center;padding:20px;font-size:13px}
+.asl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:7px;margin-top:3px}
+#acorn{position:fixed;bottom:10px;right:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:5px 11px;font-size:11px;color:rgba(255,255,255,.3);cursor:pointer;z-index:100;font-weight:700;transition:color .14s}
+#acorn:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ SETUP ═══════════ -->
+<div id="s0" class="scr on">
+  <div class="logo"><span class="r">DÜEL</span> <span class="b">QUİZ</span></div>
+  <div class="logo-sub">Sosial Tədqiqat · 2 Nəfərlik Yarış</div>
+  <div class="setup-cols">
+    <div class="pc c1">
+      <div class="pc-title r">🔴 Oyunçu 1</div>
+      <input class="ni" id="n1" placeholder="Adınızı yazın…" maxlength="18" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="cl">Obraz seçin</div>
+      <div class="cg" id="cg1"></div>
+    </div>
+    <div class="pc c2">
+      <div class="pc-title b">🔵 Oyunçu 2</div>
+      <input class="ni" id="n2" placeholder="Adınızı yazın…" maxlength="18" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="cl">Obraz seçin</div>
+      <div class="cg" id="cg2"></div>
+    </div>
+  </div>
+  <div class="sf">
+    <div class="serr" id="serr"></div>
+    <button class="bg" onclick="goStart()">BAŞLAT! ⚔️</button>
+    <div class="hint">P1: Sol zona · P2: Sağ zona · Klaviatura: P1=Q,W,E,R | P2=U,I,O,P</div>
+  </div>
+</div>
+
+<!-- ═══════════ GAME ═══════════ -->
+<div id="s1" class="scr">
+  <div class="gr">
+    <!-- TOP BAR -->
+    <div class="tb">
+      <div><div class="tbn r" id="tbn1">P1</div><div class="tbs r" id="tbs1">0</div></div>
+      <div class="rb"><div class="rbr" id="rbr" style="width:50%"></div><div class="rbb" id="rbb" style="width:50%"></div><div class="rbm"></div></div>
+      <div><div class="tbn b" style="text-align:right" id="tbn2">P2</div><div class="tbs b" style="text-align:right" id="tbs2">0</div></div>
+      <div class="tbq" id="tbq">1/20</div>
+    </div>
+
+    <!-- P1 ZONE -->
+    <div class="tz tz1">
+      <div class="tzl" id="tzl1">P1</div>
+      <button class="tzb" id="z1a"><span class="tzk">A</span><span class="tzt" id="l1a">—</span></button>
+      <button class="tzb" id="z1b"><span class="tzk">B</span><span class="tzt" id="l1b">—</span></button>
+      <button class="tzb" id="z1c"><span class="tzk">C</span><span class="tzt" id="l1c">—</span></button>
+      <button class="tzb" id="z1d"><span class="tzk">D</span><span class="tzt" id="l1d">—</span></button>
+    </div>
+
+    <!-- CENTER -->
+    <div class="ca">
+      <!-- Arena -->
+      <div class="arena">
+        <div class="sky"></div>
+        <div class="grass"></div>
+        <div class="rope-w">
+          <svg viewBox="0 0 800 16" preserveAspectRatio="none">
+            <path id="rop" d="M0,8 Q200,3 400,8 Q600,13 800,8" stroke="#9a6028" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M0,8 Q200,5 400,8 Q600,11 800,8" stroke="#c9874a" stroke-width="2.5" fill="none" opacity=".5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="cflag"><div class="ff"></div><div class="fp"></div></div>
+        <div class="cw" id="cw1">
+          <div class="ctag r" id="ctag1">P1</div>
+          <span class="char-fig pull1" id="cf1">🧑</span>
+          <div class="char-shadow"></div>
+        </div>
+        <div class="cw" id="cw2">
+          <div class="ctag b" id="ctag2">P2</div>
+          <span class="char-fig pull2" id="cf2">🧑</span>
+          <div class="char-shadow"></div>
+        </div>
+      </div>
+      <!-- Q Zone -->
+      <div class="qz">
+        <div class="qcard">
+          <div class="qmeta">
+            <div class="qtag" id="qtag">—</div>
+            <div class="tw">
+              <div class="tb2"><div class="tf" id="tfi" style="width:100%"></div></div>
+              <div class="tn" id="tno">10</div>
+            </div>
+          </div>
+          <div class="qt" id="qt">—</div>
+        </div>
+        <div class="asr">
+          <div class="ai"><div class="ad" id="d1"></div><span style="color:rgba(255,255,255,.4);font-size:clamp(9px,1.3vw,13px)" id="al1"></span></div>
+          <div class="kh">Sol → P1 &nbsp;|&nbsp; Sağ → P2</div>
+          <div class="ai" style="flex-direction:row-reverse"><div class="ad" id="d2"></div><span style="color:rgba(255,255,255,.4);font-size:clamp(9px,1.3vw,13px)" id="al2"></span></div>
+        </div>
+        <div class="copts" id="copts"></div>
+      </div>
+    </div>
+
+    <!-- P2 ZONE -->
+    <div class="tz tz2">
+      <div class="tzl" id="tzl2">P2</div>
+      <button class="tzb" id="z2a"><span class="tzk">A</span><span class="tzt" id="l2a">—</span></button>
+      <button class="tzb" id="z2b"><span class="tzk">B</span><span class="tzt" id="l2b">—</span></button>
+      <button class="tzb" id="z2c"><span class="tzk">C</span><span class="tzt" id="l2c">—</span></button>
+      <button class="tzb" id="z2d"><span class="tzk">D</span><span class="tzt" id="l2d">—</span></button>
+    </div>
+
+  </div><!-- .gr -->
+</div><!-- #s1 -->
+
+<!-- ═══════════ RESULT ═══════════ -->
+<div id="s2" class="scr">
+  <div id="fwl"></div>
+  <div class="rc">
+    <div class="wc" id="wc">🏆</div>
+    <div class="wn" id="wn">—</div>
+    <div class="ws" id="ws"></div>
+    <div class="sr">
+      <div class="sb"><div class="sn r" id="fs1">0</div><div class="sl" id="fl1">P1</div></div>
+      <div class="svs">VS</div>
+      <div class="sb"><div class="sn b" id="fs2">0</div><div class="sl" id="fl2">P2</div></div>
+    </div>
+    <div class="rbs2">
+      <button class="rb2 m" onclick="location.reload()">🔄 Yenidən Oyna</button>
+      <button class="rb2 s" onclick="openAdmin()">📊 Admin</button>
+    </div>
+  </div>
+</div>
+
+<!-- EGG / MSG -->
+<div id="el"></div>
+<div id="noans">HEÇ KİM BİLMƏDİ! 🥚🥚</div>
+
+<!-- ADMIN -->
+<div class="aov h" id="aov">
+  <div class="ac">
+    <h2>⚙️ Admin Paneli</h2>
+    <p class="sub">Düellər, qaliblər, xal cədvəli</p>
+    <div id="aauth">
+      <div class="apw"><input type="password" id="apw" placeholder="Şifrə…" onkeydown="if(event.key==='Enter')chkpw()"></div>
+      <div style="display:flex;gap:8px"><button class="ab" onclick="chkpw()">Daxil ol</button><button class="ab" onclick="closeAdmin()">Bağla</button></div>
+      <div id="pwerr" style="color:#f87171;font-size:12px;margin-top:7px;display:none">Şifrə yanlışdır</div>
+    </div>
+    <div id="abody" style="display:none">
+      <div class="abtns">
+        <button class="ab" onclick="renderAdmin()">🔄 Yenilə</button>
+        <button class="ab" onclick="clearAll()">🗑️ Sil</button>
+        <button class="ab" onclick="closeAdmin()">✕ Bağla</button>
+      </div>
+      <div id="aout"></div>
+    </div>
+  </div>
+</div>
+<div id="acorn" onclick="openAdmin()">⚙️ Admin</div>
+
+<script>
+/* ══════════════════════════════════════════
+   CHARACTERS — pure emoji, mobile-safe
+══════════════════════════════════════════ */
+const CHARS = [
+  { e:'🧑‍💼', arena:'🧑‍💼' },  // ofis işçisi
+  { e:'🧍‍♀️', arena:'🧍‍♀️' },  // qadın
+  { e:'🏋️',  arena:'🏋️'  },  // idmançı
+  { e:'🧑‍🎓', arena:'🧑‍🎓' },  // tələbə
+];
+
+/* ══════════════════════════════════════════
+   QUESTION BANK — answers carefully distributed
+   Correct answer index (0=A, 1=B, 2=C, 3=D)
+   Intentionally mixed across all 4 positions
+══════════════════════════════════════════ */
+// Each question: {t, q, o:[A,B,C,D], a:0-3}
+// Answer distribution target: ~25% each
+const QB_RAW = [
+  /* ── ETİKA ── */
+  {t:"Etika", q:"Tədqiqat etikasının əsas məqsədi nədir?",
+   o:["İştirakçıların hüquqlarını qorumaq","Tədqiqatı sürətləndirmək","Maliyyə xərclərini azaltmaq","Statistik dəqiqliyi artırmaq"], a:0},
+
+  {t:"Etika", q:"Etika kodeksi nədir?",
+   o:["Tədqiqatı idarə edən qanun və dəyərlər toplusu","Maliyyə planı","Statistik metod","Müsahibə protokolu"], a:0},
+
+  {t:"Etika", q:"Plagiat nə deməkdir?",
+   o:["Başqasının əsərini icazəsiz mənimsəmək","Hipotez irəli sürmək","Öz fikirlərini yazmaq","Müşahidə aparmaq"], a:0},
+
+  {t:"Etika", q:"İştirakçının şəxsiyyətini gizli saxlamaq nə adlanır?",
+   o:["Plagiat","Sorğu","Hipotez","Anonimlik"], a:3},
+
+  {t:"Etika", q:"İştirakçının könüllü razılığı hansı etik prinsipdir?",
+   o:["Plagiat","İnformasiyalı razılıq","Zərər vermə","Müşahidə"], a:1},
+
+  {t:"Etika", q:"Dırnaqda göstərilərək mənbəyinə istinad edilən fikir nə adlanır?",
+   o:["Parafraz","Xülasə","Sitat","Plagiat"], a:2},
+
+  {t:"Etika", q:"Başqa müəllifin fikrini öz sözlərinlə ifadə etmə necə adlanır?",
+   o:["Sitat","Xülasə","Plagiat","Parafraz"], a:3},
+
+  {t:"Etika", q:"Müəllif fikirlərindən istifadənin neçə əsas forması var?",
+   o:["2","4","3","5"], a:2},
+
+  {t:"Etika", q:"Azyaşlıların iştirakı zamanı nə ön plana çıxır?",
+   o:["Maliyyə","Etik qaydalar","Statistik metod","Hipotez"], a:1},
+
+  {t:"Etika", q:"İştirakçıya psixoloji zərər verməmək hansı prinsipdir?",
+   o:["Anonimlik","İnduktiv yanaşma","Zərər vermə prinsipi","Plagiat"], a:2},
+
+  {t:"Etika", q:"Tədqiqatçı etik məqamlara nə üçün əhəmiyyət verməlidir?",
+   o:["Sürətli nəşr üçün","Xərcləri azaltmaq","Statistika toplamaq","Gələcək tədqiqatçılara istiqamət göstərmək"], a:3},
+
+  {t:"Etika", q:"Foto-video çəkilişindən istifadə zamanı hansı qaydalar aktuallaşır?",
+   o:["Etik qaydalar","Maliyyə qaydaları","Heç bir qayda","Statistik qaydalar"], a:0},
+
+  /* ── NÖVLƏR ── */
+  {t:"Növlər", q:"Rəqəmsal məlumatlar əsasında aparılan tədqiqat hansıdır?",
+   o:["Kəmiyyət tədqiqatı","Keyfiyyət tədqiqatı","Etnoqrafik tədqiqat","Müşahidə tədqiqatı"], a:0},
+
+  {t:"Növlər", q:"Derinliyinə anlama məqsədi ilə aparılan tədqiqat hansıdır?",
+   o:["Statistik tədqiqat","Kəmiyyət tədqiqatı","Keyfiyyət tədqiqatı","Sürətli tədqiqat"], a:2},
+
+  {t:"Növlər", q:"Tədqiqatda yoxlanılacaq ön fərziyyə nə adlanır?",
+   o:["Metodologiya","Hipotez","Nəzəriyyə","Etika"], a:1},
+
+  {t:"Növlər", q:"Konkret faktlardan ümumi nəticəyə gəlmə məntiqi necə adlanır?",
+   o:["İnduktiv","Analitik","Deduktiv","Empirik"], a:0},
+
+  {t:"Növlər", q:"Ümumi prinsiplərdən konkret nəticəyə gəlmə necə adlanır?",
+   o:["Müşahidə","Deduktiv","İnduktiv","Sorğu"], a:1},
+
+  {t:"Növlər", q:"Hadisələri izah etmək üçün qurulan sistematik anlayışlar çərçivəsi nə adlanır?",
+   o:["Sorğu","Hipotez","Metod","Nəzəriyyə"], a:3},
+
+  {t:"Növlər", q:"Keyfiyyət tədqiqatı hansı məlumat növündən istifadə edir?",
+   o:["Maliyyə","Rəqəmsal","Söz, məna və mövzular","Statistik"], a:2},
+
+  {t:"Növlər", q:"Nəzəriyyə ilə hipotez arasındakı əsas fərq nədir?",
+   o:["Nəzəriyyə daha geniş izah, hipotez test ediləcək iddia","Hipotez daha geniş, nəzəriyyə daha dar","Fərq yoxdur","Nəzəriyyə rəqəmsal, hipotez keyfiyyətli"], a:0},
+
+  {t:"Növlər", q:"Müqayisəli tədqiqat hansı məqsəd üçün istifadə olunur?",
+   o:["Sorğu keçirmək","Yalnız statistika","Etik qaydaları öyrənmək","İki və ya daha çox qrupu müqayisə etmək"], a:3},
+
+  {t:"Növlər", q:"Sosial tədqiqatda hipotez nə rol oynayır?",
+   o:["Maliyyəni idarə edir","Test ediləcək fərziyyəni müəyyən edir","Etik qaydaları bildirir","Statistikanı hesablayır"], a:1},
+
+  {t:"Növlər", q:"Tədqiqat hansı iki əsas yanaşmaya bölünür?",
+   o:["Sürətli və yavaş","Kəmiyyət və keyfiyyət","Etik və texniki","Formal və qeyri-formal"], a:1},
+
+  /* ── METODLAR ── */
+  {t:"Metodlar", q:"Hadisələrin birbaşa izlənilməsi ilə məlumat toplama metodu nədir?",
+   o:["Sorğu","Eksperiment","Müşahidə","İntervyu"], a:2},
+
+  {t:"Metodlar", q:"Anket vasitəsilə məlumat toplama üsulu nə adlanır?",
+   o:["Sorğu","Müşahidə","Eksperiment","Nəzəriyyə"], a:0},
+
+  {t:"Metodlar", q:"Fokus-qrup nə məqsəd üçün istifadə olunur?",
+   o:["Etik qaydaları tətbiq etmək","Statistik hesablama","Maliyyə analizi","Qrup dinamikasını öyrənmək"], a:3},
+
+  {t:"Metodlar", q:"Eksperiment metodu nəyi öyrənmək üçün uyğundur?",
+   o:["Tarixin faktlarını","Maliyyə hesabatlarını","Səbəb-nəticə əlaqələrini","Etnik adətləri"], a:2},
+
+  {t:"Metodlar", q:"Sənəd analizi hansı metoda aiddir?",
+   o:["Fokus-qrup","İkincil məlumat toplama","Eksperimental","Birbaşa müşahidə"], a:1},
+
+  {t:"Metodlar", q:"Tədqiqat nümunəsi nə üçün istifadə olunur?",
+   o:["Bütün əhalini öyrənmək mümkün olmadıqda","Yalnız etika üçün","Maliyyəni azaltmaq","Sürəti artırmaq"], a:0},
+
+  {t:"Metodlar", q:"Pilot tədqiqat nədir?",
+   o:["Etik kodeks","Əsas tədqiqatdan əvvəl keçirilən kiçik sınaq","Nəhəng ictimai anket","Elmi məruzə"], a:1},
+
+  {t:"Metodlar", q:"Məlumatların etibarlılığı (validlik) nəyi bildirir?",
+   o:["Tədqiqatçının təcrübəsini","Tədqiqatın ucuz olmasını","Hipotezin doğruluğunu","Metodun ölçdüyünü nəzərdə tutduğunu ölçdüyünü"], a:3},
+
+  {t:"Metodlar", q:"Tədqiqat nəticəsinin başqa hallara tətbiqi nə adlanır?",
+   o:["Etibarlılıq","Plagiat","Ümumiləşdirmə","Validlik"], a:2},
+
+  {t:"Metodlar", q:"Keyfiyyət tədqiqatında ən çox istifadə olunan metod hansıdır?",
+   o:["Eksperiment","Dərin müsahibə","Anket","Sənəd analizi"], a:1},
+
+  {t:"Metodlar", q:"İntervyu hansı tədqiqat növü ilə daha çox əlaqəlidir?",
+   o:["Kəmiyyət","Heç biri","Keyfiyyət","İkisi də"], a:2},
+
+  /* ── ÜMUMI ── */
+  {t:"Ümumi", q:"Sosial tədqiqat əsasən nəyi öyrənir?",
+   o:["İnsan davranışı və cəmiyyəti","Kimyəvi maddələri","Canlı orqanizmləri","Fiziki hadisələri"], a:0},
+
+  {t:"Ümumi", q:"Tədqiqatın əsas mərhələlərinin düzgün ardıcıllığı hansıdır?",
+   o:["Analiz→Metod→Sual","Sual→Metod→Məlumat→Analiz→Nəticə","Nəticə→Sual→Metod","Hipotez→Etika→Sual"], a:1},
+
+  {t:"Ümumi", q:"Ədəbiyyat araşdırması (literature review) nədir?",
+   o:["Anket hazırlamaq","Bədii kitab oxumaq","Mövzu ilə bağlı mövcud tədqiqatları nəzərdən keçirmək","Eksperiment aparmaq"], a:2},
+
+  {t:"Ümumi", q:"Kəmiyyət tədqiqatında statistika nə məqsəd daşıyır?",
+   o:["Hipotez yaratmaq","Müsahibəni idarə etmək","Etik qaydaları tətbiq etmək","Məlumatları ölçmək və müqayisə etmək"], a:3},
+
+  {t:"Ümumi", q:"Tədqiqatda 'nümunə' (sample) nədir?",
+   o:["Bütün əhali","Etik kodeks","Əhalidən seçilmiş hissə","Tədqiqatçının özü"], a:2},
+
+  {t:"Ümumi", q:"Əsas tədqiqat ilə tətbiqi tədqiqat arasındakı fərq nədir?",
+   o:["Fərq yoxdur","Əsas etika üçün, tətbiqi statistika","Əsas bilik üçün, tətbiqi praktiki problem həll üçün","Əsas keyfiyyət, tətbiqi kəmiyyət"], a:2},
+
+  {t:"Ümumi", q:"Tədqiqatçı hansı prinsipə uyğun hərəkət etməlidir?",
+   o:["Sürət prinsipi","Gizlilik prinsipi","Maliyyə prinsipi","Elmi dürüstlük prinsipi"], a:3},
+
+  {t:"Ümumi", q:"Sosial tədqiqatda 'populyasiya' nədir?",
+   o:["Tədqiqatın hədəf qrupu olan bütün fərdlər","Yalnız şəhər əhalisi","Nümunə seçmə metodu","Etik kodeks"], a:0},
+
+  {t:"Ümumi", q:"Tədqiqat nəticəsini necə yaymaq olar?",
+   o:["Yalnız şifahi","Məqalə, hesabat, prezentasiya ilə","Yalnız e-mail","Yalnız statistik cədvəl"], a:1},
+
+  {t:"Ümumi", q:"Tədqiqat subyekti kimlərdir?",
+   o:["Yalnız alimlər","Kitab müəllifləri","Tədqiqatı maliyyələşdirənlər","Tədqiqatda iştirak edən insanlar"], a:3},
+
+  {t:"Ümumi", q:"Hipotezi rədd etmək nə deməkdir?",
+   o:["Etika pozuntusu","Tədqiqatı dayandırmaq","Məlumatların ön fərziyyəni dəstəkləmədiyini göstərməsi","Plagiat etmək"], a:2},
+];
+
+// Verify distribution
+(()=>{
+  const dist={0:0,1:0,2:0,3:0};
+  QB_RAW.forEach(q=>dist[q.a]++);
+  console.log('Answer dist:',dist);
+})();
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+function shuffle(a){let r=[...a];for(let i=r.length-1;i>0;i--){const j=0|Math.random()*(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;}
+
+const G={
+  p1:{name:'',ci:0,score:0,ans:false,ch:-1},
+  p2:{name:'',ci:0,score:0,ans:false,ch:-1},
+  qs:[],qi:0,total:20,
+  rope:0,  // -10…+10
+  tmr:null,tv:10,
+  phase:'idle',
+};
+
+/* ══════════════════════════════════════════
+   BUILD CHARACTER PICKERS
+══════════════════════════════════════════ */
+function buildPickers(){
+  [1,2].forEach(p=>{
+    const wrap=document.getElementById('cg'+p);
+    CHARS.forEach((c,i)=>{
+      const d=document.createElement('div');
+      d.className='co';
+      d.innerHTML=`<span class="ce">${c.e}</span>`;
+      d.addEventListener('pointerdown',()=>{
+        wrap.querySelectorAll('.co').forEach(x=>x.classList.remove('s1','s2'));
+        d.classList.add('s'+p);
+        G['p'+p].ci=i;
+      });
+      wrap.appendChild(d);
+    });
+    wrap.children[0].classList.add('s'+p);
+  });
+}
+
+/* ══════════════════════════════════════════
+   START
+══════════════════════════════════════════ */
+function goStart(){
+  const n1=document.getElementById('n1').value.trim();
+  const n2=document.getElementById('n2').value.trim();
+  const err=document.getElementById('serr');
+  if(!n1||!n2){err.textContent='Hər iki oyunçu adını daxil etsin!';return;}
+  if(n1===n2){err.textContent='Adlar fərqli olmalıdır!';return;}
+  err.textContent='';
+  G.p1.name=n1; G.p2.name=n2;
+  G.p1.score=0; G.p2.score=0; G.rope=0;
+  G.qs=shuffle(QB_RAW).slice(0,G.total);
+  G.qi=0;
+
+  // Set arena emoji chars
+  document.getElementById('cf1').textContent=CHARS[G.p1.ci].arena;
+  document.getElementById('cf2').textContent=CHARS[G.p2.ci].arena;
+  document.getElementById('ctag1').textContent=n1;
+  document.getElementById('ctag2').textContent=n2;
+  document.getElementById('tbn1').textContent=n1;
+  document.getElementById('tbn2').textContent=n2;
+  document.getElementById('tzl1').textContent=n1;
+  document.getElementById('tzl2').textContent=n2;
+  document.getElementById('al1').textContent=n1+' cavablamadı';
+  document.getElementById('al2').textContent=n2+' cavablamadı';
+
+  showScr('s1');
+  loadQ();
+}
+
+/* ══════════════════════════════════════════
+   LOAD QUESTION
+══════════════════════════════════════════ */
+const KEYS=['a','b','c','d'];
+const LABS=['A','B','C','D'];
+
+function loadQ(){
+  if(G.qi>=G.total){endDuel();return;}
+  const q=G.qs[G.qi];
+  G.p1.ans=false; G.p2.ans=false; G.p1.ch=-1; G.p2.ch=-1;
+  G.phase='q';
+
+  document.getElementById('d1').className='ad';
+  document.getElementById('d2').className='ad';
+  document.getElementById('al1').textContent=G.p1.name+' cavablamadı';
+  document.getElementById('al2').textContent=G.p2.name+' cavablamadı';
+  document.getElementById('qtag').textContent=q.t;
+  document.getElementById('qt').textContent=q.q;
+  document.getElementById('tbq').textContent=(G.qi+1)+'/'+G.total;
+
+  // Touch zone labels + reset styles
+  KEYS.forEach((k,i)=>{
+    const txt = q.o[i].length>30 ? q.o[i].slice(0,28)+'…' : q.o[i];
+    document.getElementById('l1'+k).textContent=txt;
+    document.getElementById('l2'+k).textContent=txt;
+    const b1=document.getElementById('z1'+k);
+    const b2=document.getElementById('z2'+k);
+    b1.className='tzb'; b2.className='tzb';
+  });
+
+  // Center display options
+  const co=document.getElementById('copts');
+  co.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const d=document.createElement('div');
+    d.className='coc';
+    d.innerHTML=`<span class="col">${LABS[i]}</span>${opt}`;
+    co.appendChild(d);
+  });
+
+  startTimer();
+  updateUI();
+}
+
+/* ══════════════════════════════════════════
+   TIMER
+══════════════════════════════════════════ */
+function startTimer(){
+  clearInterval(G.tmr);
+  G.tv=10;
+  setTimerUI(10);
+  G.tmr=setInterval(()=>{
+    G.tv--;
+    setTimerUI(G.tv);
+    if(G.tv<=0){clearInterval(G.tmr);timeUp();}
+  },1000);
+}
+function setTimerUI(v){
+  document.getElementById('tfi').style.width=(v/10*100)+'%';
+  document.getElementById('tfi').className='tf'+(v<=3?' w':'');
+  document.getElementById('tno').textContent=v;
+}
+
+/* ══════════════════════════════════════════
+   TOUCH / CLICK HANDLER — debounced, no double fire
+══════════════════════════════════════════ */
+// Wire up buttons with both touchstart and click but prevent double
+(()=>{
+  [1,2].forEach(p=>{
+    KEYS.forEach((k,i)=>{
+      const btn=document.getElementById('z'+p+k);
+      let lastFire=0;
+      function fire(e){
+        e.preventDefault();
+        const now=Date.now();
+        if(now-lastFire<400) return; // debounce
+        lastFire=now;
+        press(p,i);
+      }
+      btn.addEventListener('touchstart',fire,{passive:false});
+      btn.addEventListener('click',fire);
+    });
+  });
+})();
+
+function press(player,optIdx){
+  if(G.phase!=='q') return;
+  if(player===1&&G.p1.ans) return;
+  if(player===2&&G.p2.ans) return;
+
+  const px='p'+player;
+  G[px].ans=true; G[px].ch=optIdx;
+
+  // Highlight pressed button
+  const k=KEYS[optIdx];
+  document.getElementById('z'+player+k).classList.add('p'+player+'on');
+
+  // Status dot
+  document.getElementById('d'+player).classList.add('l'+player);
+  const name=player===1?G.p1.name:G.p2.name;
+  document.getElementById('al'+player).textContent=name+' cavabladı ✓';
+
+  // Both answered → reveal
+  if(G.p1.ans&&G.p2.ans){
+    clearInterval(G.tmr);
+    setTimeout(reveal,350);
+  }
+}
+
+function timeUp(){
+  G.phase='reveal';
+  reveal();
+}
+
+/* ══════════════════════════════════════════
+   REVEAL
+══════════════════════════════════════════ */
+function reveal(){
+  G.phase='reveal';
+  clearInterval(G.tmr);
+  const q=G.qs[G.qi];
+  const p1c=G.p1.ch===q.a;
+  const p2c=G.p2.ch===q.a;
+  const neither=G.p1.ch===-1&&G.p2.ch===-1;
+
+  // Highlight center options
+  const cards=document.getElementById('copts').children;
+  for(let i=0;i<cards.length;i++){
+    if(i===q.a) cards[i].classList.add('ok');
+    else cards[i].classList.add('no');
+  }
+
+  // Highlight touch buttons
+  [1,2].forEach(p=>{
+    KEYS.forEach((k,i)=>{
+      const b=document.getElementById('z'+p+k);
+      b.classList.add('off');
+      if(i===q.a) b.classList.add('ok');
+      else if(G['p'+p].ch===i) b.classList.add('no');
+    });
+  });
+
+  if(neither){
+    showNoAns();
+    throwEgg(1); throwEgg(2);
+  } else {
+    if(p1c&&!p2c){G.p1.score++;G.rope=Math.max(-10,G.rope-2);}
+    if(p2c&&!p1c){G.p2.score++;G.rope=Math.min(10,G.rope+2);}
+    if(p1c&&p2c){G.p1.score++;G.p2.score++;}
+    if(!p1c&&G.p1.ch!==-1) throwEgg(1);
+    if(!p2c&&G.p2.ch!==-1) throwEgg(2);
+  }
+
+  updateUI();
+  setTimeout(()=>{G.qi++;loadQ();},2400);
+}
+
+function showNoAns(){
+  const el=document.getElementById('noans');
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',2100);
+}
+
+/* ══════════════════════════════════════════
+   EGG ANIMATION
+══════════════════════════════════════════ */
+function throwEgg(player){
+  const cw=document.getElementById('cw'+player);
+  const r=cw.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top;
+  const layer=document.getElementById('el');
+  const eg=document.createElement('div');
+  eg.className='egg';
+  eg.style.cssText=`left:${cx-20}px;top:${cy-10}px`;
+  eg.textContent='🥚';
+  layer.appendChild(eg);
+  setTimeout(()=>{
+    eg.remove();
+    const sp=document.createElement('div');
+    sp.className='espl';
+    sp.style.cssText=`left:${cx-28}px;top:${cy+20}px`;
+    sp.textContent='💥';
+    layer.appendChild(sp);
+    setTimeout(()=>sp.remove(),950);
+  },950);
+}
+
+/* ══════════════════════════════════════════
+   UI
+══════════════════════════════════════════ */
+function updateUI(){
+  document.getElementById('tbs1').textContent=G.p1.score;
+  document.getElementById('tbs2').textContent=G.p2.score;
+  // rope bar
+  const p1pct=Math.max(5,Math.min(93,50-G.rope*4));
+  const p2pct=Math.max(5,Math.min(93,50+G.rope*4));
+  document.getElementById('rbr').style.width=p1pct+'%';
+  document.getElementById('rbb').style.width=p2pct+'%';
+  // chars
+  const off=G.rope*3;
+  document.getElementById('cw1').style.left=Math.max(1,Math.min(38,8+off))+'%';
+  document.getElementById('cw2').style.right=Math.max(1,Math.min(38,8-off))+'%';
+}
+
+/* ══════════════════════════════════════════
+   END
+══════════════════════════════════════════ */
+function endDuel(){
+  G.phase='done';
+  clearInterval(G.tmr);
+  const {p1,p2}=G;
+  let wname,wcls,wsub;
+  if(p1.score>p2.score){wname=p1.name;wcls='r';wsub=`${p1.name} ${p1.score}:${p2.score} ${p2.name} hesabı ilə qazandı!`;}
+  else if(p2.score>p1.score){wname=p2.name;wcls='b';wsub=`${p2.name} ${p2.score}:${p1.score} ${p1.name} hesabı ilə qazandı!`;}
+  else{wname='BƏRABƏR!';wcls='t';wsub=`Hər ikisi ${p1.score} xal topladı!`;}
+
+  document.getElementById('wc').textContent=p1.score===p2.score?'🤝':'🏆';
+  const wnel=document.getElementById('wn');
+  wnel.textContent=wname; wnel.className='wn '+wcls;
+  document.getElementById('ws').textContent=wsub;
+  document.getElementById('fs1').textContent=p1.score;
+  document.getElementById('fl1').textContent=p1.name;
+  document.getElementById('fs2').textContent=p2.score;
+  document.getElementById('fl2').textContent=p2.name;
+  fireworks(); showScr('s2');
+  saveDuel({p1n:p1.name,p2n:p2.name,p1s:p1.score,p2s:p2.score,ts:Date.now()});
+}
+
+function fireworks(){
+  const c=document.getElementById('fwl'); c.innerHTML='';
+  '🎉⭐🌟✨🎊💫🏆❤️'.split('').concat(['🎉','⭐','🌟']).forEach((e,i)=>{
+    const d=document.createElement('div');
+    d.className='fw'; d.textContent=e;
+    d.style.cssText=`left:${Math.random()*95}%;top:${55+Math.random()*40}%;animation-delay:${Math.random()*3}s;animation-duration:${1.6+Math.random()*1.5}s`;
+    c.appendChild(d);
+  });
+}
+
+/* ══════════════════════════════════════════
+   KEYBOARD
+══════════════════════════════════════════ */
+const KM1={Q:0,W:1,E:2,R:3};
+const KM2={U:0,I:1,O:2,P:3};
+document.addEventListener('keydown',e=>{
+  if(G.phase!=='q') return;
+  const k=e.key.toUpperCase();
+  if(k in KM1) press(1,KM1[k]);
+  else if(k in KM2) press(2,KM2[k]);
+});
+
+/* ══════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════ */
+function showScr(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+/* ══════════════════════════════════════════
+   STORAGE + ADMIN
+══════════════════════════════════════════ */
+const DK='dq_v3';
+async function saveDuel(d){
+  try{let a=[];try{const r=await window.storage.get(DK,true);if(r)a=JSON.parse(r.value);}catch(e){}a.push(d);await window.storage.set(DK,JSON.stringify(a),true);}catch(e){}
+}
+async function loadDuels(){
+  try{const r=await window.storage.get(DK,true);if(r)return JSON.parse(r.value);}catch(e){}return[];
+}
+async function clearAll(){
+  if(!confirm('Bütün məlumatlar silinsin?'))return;
+  try{await window.storage.delete(DK,true);}catch(e){}renderAdmin();
+}
+const APW='admin823';
+function openAdmin(){document.getElementById('aov').classList.remove('h');}
+function closeAdmin(){document.getElementById('aov').classList.add('h');}
+function chkpw(){
+  if(document.getElementById('apw').value===APW){
+    document.getElementById('aauth').style.display='none';
+    document.getElementById('abody').style.display='block';
+    renderAdmin();
+  } else document.getElementById('pwerr').style.display='block';
+}
+async function renderAdmin(){
+  const duels=await loadDuels();
+  const out=document.getElementById('aout');
+  if(!duels.length){out.innerHTML='<div class="ae">Hələ heç bir düel qeydə alınmayıb.</div>';return;}
+  const sorted=[...duels].sort((a,b)=>b.ts-a.ts);
+  const wins={};
+  sorted.forEach(d=>{
+    if(d.p1s>d.p2s)wins[d.p1n]=(wins[d.p1n]||0)+1;
+    else if(d.p2s>d.p1s)wins[d.p2n]=(wins[d.p2n]||0)+1;
+  });
+  const lb=Object.entries(wins).sort((a,b)=>b[1]-a[1]);
+  let h='<div class="asl">🏆 QALİBLƏR</div>';
+  lb.forEach(([name,w],i)=>{
+    h+=`<div class="dr"><span style="font-family:Bangers,cursive;font-size:19px;color:#ffd700;min-width:26px">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</span><span class="dn">${name}</span><span style="color:#ffd700;font-family:Bangers,cursive;font-size:17px">${w} qələbə</span></div>`;
+  });
+  h+='<div class="asl" style="margin-top:14px">⚔️ DÜELLƏR</div>';
+  sorted.forEach(d=>{
+    const win=d.p1s>d.p2s?'r':d.p2s>d.p1s?'b':'t';
+    const dt=new Date(d.ts).toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+    const wlbl=win==='r'?d.p1n+' qazandı':win==='b'?d.p2n+' qazandı':'Bərabər';
+    h+=`<div class="dr"><span class="dn r">${d.p1n}</span><span class="ds r">${d.p1s}</span><span class="dvs">VS</span><span class="ds b">${d.p2s}</span><span class="dn b">${d.p2n}</span><span class="dw ${win}">${wlbl}</span><span style="color:rgba(255,255,255,.22);font-size:10px;white-space:nowrap">${dt}</span></div>`;
+  });
+  out.innerHTML=h;
+}
+
+document.addEventListener('DOMContentLoaded', buildPickers);
+</script>
+</body>
+</html>
